@@ -73,15 +73,15 @@ elif st.session_state.active_conversation not in st.session_state.conversations:
 
 st.markdown("""
 <style>
-  .stApp { background: #10131c; color: #f5f5f7; }
+  .stApp { background: #f7f9f6; color: #242a25; }
   .block-container { max-width: 1050px; padding-top: 1.5rem; padding-bottom: 2rem; }
-  [data-testid="stSidebar"] { background: #171a25; }
-  .chat-hero { padding: 1.4rem 1.7rem; border: 1px solid #2d3242; border-radius: 18px;
-    background: linear-gradient(120deg, #20263a, #171a27); margin-bottom: 1.2rem; }
+  [data-testid="stSidebar"] { background: #eef2ed; }
+  .chat-hero { padding: 1.4rem 1.7rem; border: 1px solid #dfe7df; border-radius: 18px;
+    background: linear-gradient(120deg, #ffffff, #edf4ed); margin-bottom: 1.2rem; }
   .chat-hero h1 { margin: 0; font-size: 2rem; }
-  .chat-hero p { color: #bec3d1; margin: .4rem 0 0; }
-  .stChatMessage { border: 1px solid #2d3242; border-radius: 14px; background: #171a25; }
-  .hint { color: #aab1c2; font-size: .9rem; }
+  .chat-hero p { color: #69766c; margin: .4rem 0 0; }
+  .stChatMessage { border: 1px solid #e1e8e1; border-radius: 14px; background: #ffffff; }
+  .hint { color: #6f7c71; font-size: .9rem; }
 </style>
 """, unsafe_allow_html=True)
 
