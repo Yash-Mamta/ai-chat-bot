@@ -161,11 +161,17 @@ for item in active["messages"]:
     with st.chat_message(item["role"]):
         st.markdown(item["content"])
 
-prompt = st.chat_input("Message AI Chat…", disabled=not bool(st.session_state.api_key.strip()))
+prompt = st.chat_input("Message AI Chat…")
 if not st.session_state.api_key.strip():
-    st.info("Add your OpenAI API key in the sidebar to start chatting.")
+    st.info("You can type a message now. Add an OpenAI API key in the sidebar to send it.")
+if prompt and not st.session_state.api_key.strip():
+    st.session_state.pending_prompt = prompt
+    prompt = None
 if "pending_prompt" in st.session_state:
-    prompt = st.session_state.pop("pending_prompt")
+    if st.session_state.api_key.strip():
+        prompt = st.session_state.pop("pending_prompt")
+    else:
+        st.caption("Your message is saved for this session and will send after you add the API key.")
 
 if prompt:
     user_message = {"role": "user", "content": prompt}
